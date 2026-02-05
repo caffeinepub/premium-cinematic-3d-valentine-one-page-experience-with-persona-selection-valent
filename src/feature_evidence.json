@@ -2,12 +2,10 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-add-a-bot-gallery-day-picker-step-to-the-chatbot-flow-that-shows-5-selectable-adviser-cards-rose-propose-hug-teddy-valentine-with-avatars-selecting-a-card-must-hide-the-gallery-and-open-the-chat-for-the-chosen-day",
-      "featureTitle": "Add a \"bot gallery\" day-picker step to the Chatbot flow that shows 5 selectable adviser cards (Rose, Propose, Hug, Teddy, Valentine) with avatars; selecting a card must hide the gallery and open the chat for the chosen day.",
+      "featureId": "feature-implement-a-new-react-typescript-mini-game-component-that-reproduces-the-provided-catch-the-hearts-behavior-a-fixed-size-game-area-where-heart-emojis-spawn-at-random-horizontal-positions-at-the-bottom-float-upward-at-randomized-speeds-and-can-be-clicked-to-increment-a-visible-score-counter",
+      "featureTitle": "Implement a new React + TypeScript mini-game component that reproduces the provided 'Catch the Hearts' behavior: a fixed-size game area where heart emojis spawn at random horizontal positions at the bottom, float upward at randomized speeds, and can be clicked to increment a visible score counter.",
       "files": [
-        "frontend/src/components/ChatInterface.tsx",
-        "frontend/src/experience/BotGalleryDayPicker.tsx",
-        "frontend/src/pages/ChatBotPage.tsx"
+        "frontend/src/components/CatchTheHeartsGame.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -23,10 +21,10 @@
       "confidence": "high"
     },
     {
-      "featureId": "feature-update-the-chatbot-logic-to-be-aware-of-the-selected-day-from-the-bot-gallery-show-an-initial-bot-greeting-that-references-the-selected-day-and-prioritize-day-specific-advice-for-that-selected-day-during-the-conversation",
-      "featureTitle": "Update the chatbot logic to be aware of the selected day from the bot gallery: show an initial bot greeting that references the selected day, and prioritize day-specific advice for that selected day during the conversation.",
+      "featureId": "feature-add-the-mini-game-to-the-app-ui-so-it-is-accessible-to-users-during-normal-navigation-e-g-on-the-homepage-view-in-app-tsx-with-user-facing-text-in-english",
+      "featureTitle": "Add the mini-game to the app UI so it is accessible to users during normal navigation (e.g., on the homepage view in App.tsx), with user-facing text in English.",
       "files": [
-        "frontend/src/components/ChatInterface.tsx"
+        "frontend/src/App.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -42,10 +40,10 @@
       "confidence": "high"
     },
     {
-      "featureId": "feature-ensure-the-in-chat-love-animation-celebration-overlay-modal-firework-heart-burst-triggers-exactly-once-per-chat-session-the-first-time-the-bot-asks-the-one-time-will-you-be-my-valentine-question-matching-the-behavior-shown-in-the-provided-html",
-      "featureTitle": "Ensure the in-chat \"love animation\" celebration overlay (modal + firework heart burst) triggers exactly once per chat session the first time the bot asks the one-time \"Will you be my Valentine?\" question, matching the behavior shown in the provided HTML.",
+      "featureId": "feature-ensure-the-mini-game-cleans-up-timers-animation-loops-on-unmount-and-respects-reduced-motion-preferences-by-reducing-or-disabling-continuous-animation-when-the-user-prefers-reduced-motion",
+      "featureTitle": "Ensure the mini-game cleans up timers/animation loops on unmount and respects reduced-motion preferences by reducing or disabling continuous animation when the user prefers reduced motion.",
       "files": [
-        "frontend/src/components/ChatInterface.tsx"
+        "frontend/src/components/CatchTheHeartsGame.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",

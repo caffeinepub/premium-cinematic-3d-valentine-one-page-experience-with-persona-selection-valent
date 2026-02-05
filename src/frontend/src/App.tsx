@@ -5,6 +5,7 @@ import { ValentineThemeBackground } from './components/ValentineThemeBackground'
 import { ChatBotPage } from './pages/ChatBotPage';
 import { PaymentPage } from './pages/PaymentPage';
 import { SiteHeartOverlay } from './components/SiteHeartOverlay';
+import { CatchTheHeartsGame } from './components/CatchTheHeartsGame';
 
 type AppView = 'homepage' | 'chatbot' | 'payment';
 
@@ -56,6 +57,11 @@ function App() {
           <ValentineThemeBackground />
           
           <HeroSection onEnterExperience={() => {}} />
+          
+          {/* Mini-game section */}
+          <section className="relative z-10 py-12">
+            <CatchTheHeartsGame />
+          </section>
           
           <HeroValentinePopup
             isOpen={showHeroPopup}

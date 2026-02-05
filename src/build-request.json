@@ -1,79 +1,75 @@
 {
   "kind": "build_request",
-  "title": "Add Valentine Week bot gallery day-picker and connect it to the existing chatbot experience",
+  "title": "Add 'Catch the Hearts' Valentine mini-game to the React frontend",
   "priority": "normal",
   "requirements": [
     {
       "id": "REQ-1",
-      "text": "Add a \"bot gallery\" day-picker step to the Chatbot flow that shows 5 selectable adviser cards (Rose, Propose, Hug, Teddy, Valentine) with avatars; selecting a card must hide the gallery and open the chat for the chosen day.",
+      "text": "Implement a new React + TypeScript mini-game component that reproduces the provided 'Catch the Hearts' behavior: a fixed-size game area where heart emojis spawn at random horizontal positions at the bottom, float upward at randomized speeds, and can be clicked to increment a visible score counter.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-4"
+          "msg-1"
         ],
         "quotes": [
-          "<h1>Choose Your Valentine Chatbot Adviser 💌</h1>\n\n<div id=\"botGallery\">\n  <div class=\"bot-card\" data-day=\"rose\">\n    <img src=\"https://i.ibb.co/2kYhPpN/rose.png\" alt=\"Rose Day Bot\">\n    <h3>🌹 Rose Day</h3>\n  </div>\n  <div class=\"bot-card\" data-day=\"propose\">\n    <img src=\"https://i.ibb.co/CPQsjF3/propose.png\" alt=\"Propose Day Bot\">\n    <h3>💍 Propose Day</h3>\n  </div>\n  <div class=\"bot-card\" data-day=\"hug\">\n    <img src=\"https://i.ibb.co/DtFtNkn/hug.png\" alt=\"Hug Day Bot\">\n    <h3>🤗 Hug Day</h3>\n  </div>\n  <div class=\"bot-card\" data-day=\"teddy\">\n    <img src=\"https://i.ibb.co/zP7Ys71/teddy.png\" alt=\"Teddy Day Bot\">\n    <h3>🧸 Teddy Day</h3>\n  </div>\n  <div class=\"bot-card\" data-day=\"valentine\">\n    <img src=\"https://i.ibb.co/3WBLF0D/valentine.png\" alt=\"Valentine Day Bot\">\n    <h3>💖 Valentine</h3>\n  </div>\n</div>"
+          "<!-- Valentine Mini-Game -->\n<div id=\"heartGame\" style=\"max-width:400px; margin:20px auto; text-align:center;\">\n  <h2>💘 Catch the Hearts! 💘</h2>\n  <p>Click on hearts to collect points ❤️</p>\n  <div id=\"gameArea\" style=\"position:relative; width:100%; height:300px; background:#fff0f5; border-radius:15px; overflow:hidden;\"></div>\n  <p>Score: <span id=\"score\">0</span></p>\n</div>\n\n<script>\n// Spawn hearts every 500ms\nsetInterval(spawnHeart,500);\n</script>"
         ]
       },
       "acceptanceCriteria": [
-        "On Chatbot page, after persona selection, the user is shown a grid of 5 day adviser cards (Rose/Propose/Hug/Teddy/Valentine).",
-        "Each card includes an image loaded from the exact URLs provided by the user, and a visible label in English (e.g., “Rose Day”, “Propose Day”).",
-        "Clicking/tapping a card transitions the UI to the chat view and the gallery is no longer visible.",
-        "The selected day is stored in React state and is passed to the chat component so the chat can respond in a day-aware way.",
-        "The day-picker UI is keyboard accessible (cards can be focused and activated via Enter/Space) and includes appropriate alt text for images."
+        "A new, reusable component exists (React + TypeScript) that renders a game container, a 300px-tall play area, and a score display.",
+        "Hearts spawn automatically every 500ms while the component is active.",
+        "Each heart spawns at a random X position within the play area bounds (not clipped on initial render).",
+        "Each heart animates upward from bottom to top and is removed when it leaves the play area.",
+        "Clicking a heart removes it and increments the score by 1 immediately.",
+        "The implementation does not use raw <script> tags or direct DOM manipulation as the primary approach (use React state/refs and effects)."
       ]
     },
     {
       "id": "REQ-2",
-      "text": "Update the chatbot logic to be aware of the selected day from the bot gallery: show an initial bot greeting that references the selected day, and prioritize day-specific advice for that selected day during the conversation.",
+      "text": "Add the mini-game to the app UI so it is accessible to users during normal navigation (e.g., on the homepage view in App.tsx), with user-facing text in English.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-4"
+          "msg-1"
         ],
         "quotes": [
-          "addBotMessage(`Hi! 😊 I’m your ${selectedDay} adviser 💕 Ask me about gifts, ideas, or messages.`);",
-          "\nconst valentineData = {\n  rose:\"🌹 Rose Day: Give a single rose with a handwritten note.\",\n  propose:\"💍 Propose Day: Speak honestly and calmly.\",\n  hug:\"🤗 Hug Day: Warm hugs show care.\",\n  teddy:\"🧸 Teddy Day: Gift a soft teddy with a sweet message.\",\n  valentine:\"💖 Valentine’s Day: Spend time together. Presence matters more than gifts.\"\n};"
+          "Use English for any user-facing text in the build request."
         ]
       },
       "acceptanceCriteria": [
-        "When the chat first opens after choosing a day, the bot displays a greeting message that mentions the chosen day adviser (English text).",
-        "If the user asks generally for ideas (e.g., “gift ideas” or “what should I do?”) and a day is selected, the bot can respond with the selected day’s advice (and/or include it prominently) without requiring the user to type the day name.",
-        "Existing keyword-based advice (rose/propose/hug/teddy/valentine/gift) continues to work, and the selected day does not break other chatbot behaviors.",
-        "The chat UI remains within the existing themed layout and styling conventions (Tailwind + existing chatbot CSS utilities)."
+        "The mini-game is reachable from an existing app view without requiring manual HTML insertion into index.html.",
+        "The mini-game displays an English title, an English instruction line, and an English score label (emojis may be included).",
+        "Layout is responsive and visually consistent with the existing Valentine theme (Tailwind styling, centered max width ~400px, rounded play area, soft pink background)."
       ]
     },
     {
       "id": "REQ-3",
-      "text": "Ensure the in-chat \"love animation\" celebration overlay (modal + firework heart burst) triggers exactly once per chat session the first time the bot asks the one-time \"Will you be my Valentine?\" question, matching the behavior shown in the provided HTML.",
+      "text": "Ensure the mini-game cleans up timers/animation loops on unmount and respects reduced-motion preferences by reducing or disabling continuous animation when the user prefers reduced motion.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-4"
+          "msg-1"
         ],
         "quotes": [
-          "if(!askedValentine){\n    askedValentine = true;\n    showLoveAnimation();\n    return \"💌 By the way… can I ask something sweet?\\nWill you be my Valentine?\";\n  }",
-          "<div id=\"loveAnimation\">\n  <div class=\"love-message\">\n    <h2>💘 Yay! 💘</h2>\n    <p>You just made my heart explode 💖<br>Happy Valentine’s Day 🌸</p>\n    <img src=\"https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif\" alt=\"cute love gif\">\n  </div>\n</div>"
+          "const move = setInterval(()=>{ ... },16);",
+          "setInterval(spawnHeart,500);"
         ]
       },
       "acceptanceCriteria": [
-        "During a chat session, the first time the bot outputs the Valentine question text (in English), the celebration overlay opens and triggers a firework heart burst.",
-        "After the overlay has been triggered once in that chat session, the bot can ask/mention Valentine-related content again without re-triggering the overlay.",
-        "The overlay is dismissible (click outside and/or close button and/or Escape) and does not prevent further chatting after dismissal.",
-        "The overlay continues to display the GIF from https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif with alt text in English."
+        "No orphaned intervals/animation frames remain after navigating away from the view containing the mini-game (verified by code cleanup in useEffect return handlers).",
+        "When '(prefers-reduced-motion: reduce)' is enabled, the game significantly reduces motion (e.g., fewer spawns, slower updates, or no continuous movement) while remaining playable (click-to-score still works)."
       ]
     }
   ],
   "constraints": [
-    "Frontend must not edit files under frontend/src/components/ui or any other paths listed in frontend.immutablePaths.",
-    "Backend must remain single-actor (all Motoko logic in backend/main.mo); no backend changes are required for this request.",
-    "Use English for all user-facing text."
+    "Frontend must not modify any files under frontend/src/components/ui (read-only UI components).",
+    "Frontend must not edit immutable paths listed in SYSTEM_CONTEXT (e.g., frontend/src/hooks/useInternetIdentity.ts(x), frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
+    "Backend must remain single-actor (no additional backend services/canisters)."
   ],
   "nonGoals": [
-    "Implementing real payment verification for the premium/UPI flow.",
-    "Adding new backend APIs or changing canister state schema.",
-    "Replacing the rule-based chatbot with an AI/LLM integration.",
-    "Changing Internet Identity authentication behavior."
+    "Do not persist scores to the backend.",
+    "Do not build multiplayer, real-time, or leaderboard features.",
+    "Do not add third-party integrations (analytics, auth providers beyond Internet Identity, etc.)."
   ],
   "imageRequirements": {
     "required": [],
