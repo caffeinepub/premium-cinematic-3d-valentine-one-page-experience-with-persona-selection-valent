@@ -1,75 +1,54 @@
 {
   "kind": "build_request",
-  "title": "Add 'Catch the Hearts' Valentine mini-game to the React frontend",
+  "title": "Trigger heart animation + sticker on YES button and adjust chatbot Valentine auto-question logic",
   "priority": "normal",
   "requirements": [
     {
       "id": "REQ-1",
-      "text": "Implement a new React + TypeScript mini-game component that reproduces the provided 'Catch the Hearts' behavior: a fixed-size game area where heart emojis spawn at random horizontal positions at the bottom, float upward at randomized speeds, and can be clicked to increment a visible score counter.",
+      "text": "When the user clicks the \"YES\" button in the Valentine prompt on the homepage (HeroValentinePopup), replace any placeholder behavior (e.g., alerts) with an in-app celebration: trigger a heart burst animation and display a cute sticker.",
       "target": "frontend",
       "source": {
         "messageIds": [
           "msg-1"
         ],
         "quotes": [
-          "<!-- Valentine Mini-Game -->\n<div id=\"heartGame\" style=\"max-width:400px; margin:20px auto; text-align:center;\">\n  <h2>💘 Catch the Hearts! 💘</h2>\n  <p>Click on hearts to collect points ❤️</p>\n  <div id=\"gameArea\" style=\"position:relative; width:100%; height:300px; background:#fff0f5; border-radius:15px; overflow:hidden;\"></div>\n  <p>Score: <span id=\"score\">0</span></p>\n</div>\n\n<script>\n// Spawn hearts every 500ms\nsetInterval(spawnHeart,500);\n</script>"
+          "On click of \"YES\" button, show heart animation and sticker"
         ]
       },
       "acceptanceCriteria": [
-        "A new, reusable component exists (React + TypeScript) that renders a game container, a 300px-tall play area, and a score display.",
-        "Hearts spawn automatically every 500ms while the component is active.",
-        "Each heart spawns at a random X position within the play area bounds (not clipped on initial render).",
-        "Each heart animates upward from bottom to top and is removed when it leaves the play area.",
-        "Clicking a heart removes it and increments the score by 1 immediately.",
-        "The implementation does not use raw <script> tags or direct DOM manipulation as the primary approach (use React state/refs and effects)."
+        "Clicking the \"YES\" button triggers a visible heart burst/heart animation overlay effect.",
+        "After clicking \"YES\", a sticker is shown in the UI (not via browser alert).",
+        "The animation effect respects the existing reduced-motion behavior (reduced intensity or less motion when the user prefers reduced motion).",
+        "No browser alert is shown when clicking \"YES\"."
       ]
     },
     {
       "id": "REQ-2",
-      "text": "Add the mini-game to the app UI so it is accessible to users during normal navigation (e.g., on the homepage view in App.tsx), with user-facing text in English.",
+      "text": "Update the chatbot reply logic so the bot only auto-asks \"Will you be my Valentine?\" for flirting personalities (\"girl\" and \"boy\"), and does not auto-ask it for the \"adviser\" personality, while keeping day-specific replies and gift/idea help replies.",
       "target": "frontend",
       "source": {
         "messageIds": [
           "msg-1"
         ],
         "quotes": [
-          "Use English for any user-facing text in the build request."
+          "Chatbot: Only auto-ask \"Will you be my Valentine?\" for 'girl'/'boy' personalities; disable for 'adviser' personality while keeping gift/idea and day-specific replies."
         ]
       },
       "acceptanceCriteria": [
-        "The mini-game is reachable from an existing app view without requiring manual HTML insertion into index.html.",
-        "The mini-game displays an English title, an English instruction line, and an English score label (emojis may be included).",
-        "Layout is responsive and visually consistent with the existing Valentine theme (Tailwind styling, centered max width ~400px, rounded play area, soft pink background)."
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "text": "Ensure the mini-game cleans up timers/animation loops on unmount and respects reduced-motion preferences by reducing or disabling continuous animation when the user prefers reduced motion.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "const move = setInterval(()=>{ ... },16);",
-          "setInterval(spawnHeart,500);"
-        ]
-      },
-      "acceptanceCriteria": [
-        "No orphaned intervals/animation frames remain after navigating away from the view containing the mini-game (verified by code cleanup in useEffect return handlers).",
-        "When '(prefers-reduced-motion: reduce)' is enabled, the game significantly reduces motion (e.g., fewer spawns, slower updates, or no continuous movement) while remaining playable (click-to-score still works)."
+        "For bot personality \"adviser\", sending messages never triggers an automatic \"Will you be my Valentine?\" question.",
+        "For bot personality \"girl\" or \"boy\", the auto Valentine question is triggered at most once per chat session (no repeated auto-asks).",
+        "Day-specific replies and gift/idea/help replies still work as before for all personalities."
       ]
     }
   ],
   "constraints": [
-    "Frontend must not modify any files under frontend/src/components/ui (read-only UI components).",
-    "Frontend must not edit immutable paths listed in SYSTEM_CONTEXT (e.g., frontend/src/hooks/useInternetIdentity.ts(x), frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
-    "Backend must remain single-actor (no additional backend services/canisters)."
+    "Frontend must be implemented in React + TypeScript using the existing components/hooks; do not add raw <script> tags to frontend/index.html.",
+    "Do not modify any files under frontend/src/components/ui or other paths listed as immutable in SYSTEM_CONTEXT."
   ],
   "nonGoals": [
-    "Do not persist scores to the backend.",
-    "Do not build multiplayer, real-time, or leaderboard features.",
-    "Do not add third-party integrations (analytics, auth providers beyond Internet Identity, etc.)."
+    "Fixing the platform deployment error (\"Launch unsuccessful: Deployment error\").",
+    "Changing the build/command system behavior that misinterprets '//' comments (\"Unknown command: //\").",
+    "Adding new backend APIs or changing Motoko canister state/schema for these UI behavior changes."
   ],
   "imageRequirements": {
     "required": [],

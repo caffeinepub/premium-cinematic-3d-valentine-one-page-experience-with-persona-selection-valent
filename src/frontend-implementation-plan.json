@@ -1,55 +1,38 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Catch the Hearts Valentine mini-game (React + TypeScript)",
+  "title": "Homepage YES celebration (heart burst + sticker) and chatbot Valentine auto-question persona gating",
   "requirements": [
     {
       "id": "REQ-1",
-      "summary": "Create a reusable React + TypeScript mini-game component with a 300px play area, spawning clickable floating hearts and a live score counter.",
+      "summary": "Replace the homepage Valentine popup YES click placeholder behavior with an in-app celebration: heart burst animation overlay + cute sticker, respecting reduced-motion.",
       "acceptanceCriteria": [
-        "A new, reusable component exists (React + TypeScript) that renders a game container, a 300px-tall play area, and a score display.",
-        "Hearts spawn automatically every 500ms while the component is active.",
-        "Each heart spawns at a random X position within the play area bounds (not clipped on initial render).",
-        "Each heart animates upward from bottom to top and is removed when it leaves the play area.",
-        "Clicking a heart removes it and increments the score by 1 immediately.",
-        "The implementation does not use raw <script> tags or direct DOM manipulation as the primary approach (use React state/refs and effects)."
+        "Clicking the \"YES\" button triggers a visible heart burst/heart animation overlay effect.",
+        "After clicking \"YES\", a sticker is shown in the UI (not via browser alert).",
+        "The animation effect respects the existing reduced-motion behavior (reduced intensity or less motion when the user prefers reduced motion).",
+        "No browser alert is shown when clicking \"YES\"."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/CatchTheHeartsGame.tsx",
-          "operation": "create",
-          "description": "Implement the CatchTheHeartsGame React + TypeScript component: render a centered container (max width ~400px), title/instructions, a 300px-tall relative/overflow-hidden play area, and a score label. Use React state to track score and active hearts; use a ref to measure play-area width for random X spawn placement within bounds; spawn hearts on a 500ms timer while mounted; animate hearts upward and remove when out of bounds; on heart click, increment score and remove the heart (no script tags; no primary direct DOM manipulation)."
+          "path": "frontend/src/sections/HeroValentinePopup.tsx",
+          "operation": "modify",
+          "description": "Integrate an in-app celebration on YES: render a heart burst overlay using the existing FireworkHeartBurst component (reduced-motion aware) and trigger it from handleYesClick; ensure the sticker continues to display after YES using the existing static/animated assets (frontend/public/assets/generated/cute-yes-sticker-static.dim_256x256.png and frontend/public/assets/generated/cute-yes-sticker-animated.dim_256x256.gif). Verify the component's usage instructions before implementing."
         }
       ]
     },
     {
       "id": "REQ-2",
-      "summary": "Wire the mini-game into the existing app UI (homepage view) with English user-facing text and Valentine-themed responsive styling.",
+      "summary": "Update chatbot reply logic so the bot only auto-asks “Will you be my Valentine?” for flirting personas (girl/boy) and never for adviser, while keeping day-specific and gift/idea/help replies.",
       "acceptanceCriteria": [
-        "The mini-game is reachable from an existing app view without requiring manual HTML insertion into index.html.",
-        "The mini-game displays an English title, an English instruction line, and an English score label (emojis may be included).",
-        "Layout is responsive and visually consistent with the existing Valentine theme (Tailwind styling, centered max width ~400px, rounded play area, soft pink background)."
+        "For bot personality \"adviser\", sending messages never triggers an automatic \"Will you be my Valentine?\" question.",
+        "For bot personality \"girl\" or \"boy\", the auto Valentine question is triggered at most once per chat session (no repeated auto-asks).",
+        "Day-specific replies and gift/idea/help replies still work as before for all personalities."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/App.tsx",
+          "path": "frontend/src/components/ChatInterface.tsx",
           "operation": "modify",
-          "description": "Render the new CatchTheHeartsGame component within the existing 'homepage' view so it is accessible during normal navigation (no index.html changes). Ensure placement and surrounding Tailwind layout spacing keep the mini-game centered and visually consistent with the Valentine theme."
-        }
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "summary": "Add lifecycle cleanup and reduced-motion support so the mini-game stops timers/loops on unmount and significantly reduces motion when the user prefers reduced motion.",
-      "acceptanceCriteria": [
-        "No orphaned intervals/animation frames remain after navigating away from the view containing the mini-game (verified by code cleanup in useEffect return handlers).",
-        "When '(prefers-reduced-motion: reduce)' is enabled, the game significantly reduces motion (e.g., fewer spawns, slower updates, or no continuous movement) while remaining playable (click-to-score still works)."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/CatchTheHeartsGame.tsx",
-          "operation": "modify",
-          "description": "Ensure all intervals/timeouts/animation frames used by the mini-game are created inside React effects and fully cleaned up on unmount. Use the existing frontend/src/hooks/usePrefersReducedMotion.ts to detect reduced motion; when enabled, significantly reduce motion (e.g., lower spawn rate and avoid continuous per-frame updates by using a slower/one-shot transition or step-based updates) while keeping click-to-score functional."
+          "description": "Adjust the bot reply logic to gate the automatic \"Will you be my Valentine?\" prompt to only run for flirting personas (girl/boy) and never for adviser; keep the existing askedValentine session state to enforce at-most-once behavior and preserve existing day-keyword and gift/idea/help reply behavior."
         }
       ]
     }

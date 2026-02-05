@@ -15,7 +15,7 @@ interface Message {
 }
 
 interface ChatInterfaceProps {
-  persona: 'girl' | 'boy';
+  persona: 'girl' | 'boy' | 'adviser';
   selectedDay: ValentineDay;
   onReset?: () => void;
   onNavigateToPayment: () => void;
@@ -23,7 +23,8 @@ interface ChatInterfaceProps {
 
 const AVATAR_URLS = {
   girl: '/assets/generated/valentine-avatar-girl.dim_256x256.png',
-  boy: '/assets/generated/valentine-avatar-boy.dim_256x256.png'
+  boy: '/assets/generated/valentine-avatar-boy.dim_256x256.png',
+  adviser: '/assets/generated/valentine-avatar-girl.dim_256x256.png' // Default to girl avatar for adviser
 };
 
 const DAY_LABELS: Record<ValentineDay, string> = {
@@ -134,8 +135,9 @@ export function ChatInterface({ persona, selectedDay, onReset, onNavigateToPayme
       };
     }
 
-    // ===== ASK VALENTINE QUESTION (ONLY ONCE, AFTER NON-GREETING MESSAGE) =====
-    if (!askedValentine) {
+    // ===== ASK VALENTINE QUESTION (ONLY FOR FLIRTING PERSONAS: girl/boy, NOT adviser) =====
+    // Only trigger if persona is 'girl' or 'boy' and hasn't been asked yet
+    if ((persona === 'girl' || persona === 'boy') && !askedValentine) {
       setAskedValentine(true);
       return {
         text: "💌 By the way… can I ask something sweet?\nWill you be my Valentine?",

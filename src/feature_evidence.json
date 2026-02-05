@@ -2,10 +2,10 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-implement-a-new-react-typescript-mini-game-component-that-reproduces-the-provided-catch-the-hearts-behavior-a-fixed-size-game-area-where-heart-emojis-spawn-at-random-horizontal-positions-at-the-bottom-float-upward-at-randomized-speeds-and-can-be-clicked-to-increment-a-visible-score-counter",
-      "featureTitle": "Implement a new React + TypeScript mini-game component that reproduces the provided 'Catch the Hearts' behavior: a fixed-size game area where heart emojis spawn at random horizontal positions at the bottom, float upward at randomized speeds, and can be clicked to increment a visible score counter.",
+      "featureId": "feature-when-the-user-clicks-the-yes-button-in-the-valentine-prompt-on-the-homepage-herovalentinepopup-replace-any-placeholder-behavior-e-g-alerts-with-an-in-app-celebration-trigger-a-heart-burst-animation-and-display-a-cute-sticker",
+      "featureTitle": "When the user clicks the \"YES\" button in the Valentine prompt on the homepage (HeroValentinePopup), replace any placeholder behavior (e.g., alerts) with an in-app celebration: trigger a heart burst animation and display a cute sticker.",
       "files": [
-        "frontend/src/components/CatchTheHeartsGame.tsx"
+        "frontend/src/sections/HeroValentinePopup.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -21,10 +21,10 @@
       "confidence": "high"
     },
     {
-      "featureId": "feature-add-the-mini-game-to-the-app-ui-so-it-is-accessible-to-users-during-normal-navigation-e-g-on-the-homepage-view-in-app-tsx-with-user-facing-text-in-english",
-      "featureTitle": "Add the mini-game to the app UI so it is accessible to users during normal navigation (e.g., on the homepage view in App.tsx), with user-facing text in English.",
+      "featureId": "feature-update-the-chatbot-reply-logic-so-the-bot-only-auto-asks-will-you-be-my-valentine-for-flirting-personalities-girl-and-boy-and-does-not-auto-ask-it-for-the-adviser-personality-while-keeping-day-specific-replies-and-gift-idea-help-replies",
+      "featureTitle": "Update the chatbot reply logic so the bot only auto-asks \"Will you be my Valentine?\" for flirting personalities (\"girl\" and \"boy\"), and does not auto-ask it for the \"adviser\" personality, while keeping day-specific replies and gift/idea help replies.",
       "files": [
-        "frontend/src/App.tsx"
+        "frontend/src/components/ChatInterface.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -36,25 +36,6 @@
       ],
       "testIds": [
         "REQ-2"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-ensure-the-mini-game-cleans-up-timers-animation-loops-on-unmount-and-respects-reduced-motion-preferences-by-reducing-or-disabling-continuous-animation-when-the-user-prefers-reduced-motion",
-      "featureTitle": "Ensure the mini-game cleans up timers/animation loops on unmount and respects reduced-motion preferences by reducing or disabling continuous animation when the user prefers reduced motion.",
-      "files": [
-        "frontend/src/components/CatchTheHeartsGame.tsx"
-      ],
-      "components": [
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0",
-        "authorization@4.0.0"
-      ],
-      "testIds": [
-        "REQ-3"
       ],
       "confidence": "high"
     }

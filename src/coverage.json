@@ -1,58 +1,46 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-05T15:04:30.364Z",
+  "generatedAt": "2026-02-05T15:28:26.996Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 3,
-    "implemented": 3,
+    "total": 2,
+    "implemented": 2,
     "items": [
       {
         "id": "REQ-1",
-        "summary": "Implement a new React + TypeScript mini-game component that reproduces the provided 'Catch the Hearts' behavior: a fixed-size game area where heart emojis spawn at random horizontal positions at the bottom, float upward at randomized speeds, and can be clicked to increment a visible score counter.",
+        "summary": "When the user clicks the \"YES\" button in the Valentine prompt on the homepage (HeroValentinePopup), replace any placeholder behavior (e.g., alerts) with an in-app celebration: trigger a heart burst animation and display a cute sticker.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/components/CatchTheHeartsGame.tsx"
+          "frontend/src/sections/HeroValentinePopup.tsx"
         ],
         "matchedFiles": [
-          "frontend/src/components/CatchTheHeartsGame.tsx"
+          "frontend/src/sections/HeroValentinePopup.tsx"
         ]
       },
       {
         "id": "REQ-2",
-        "summary": "Add the mini-game to the app UI so it is accessible to users during normal navigation (e.g., on the homepage view in App.tsx), with user-facing text in English.",
+        "summary": "Update the chatbot reply logic so the bot only auto-asks \"Will you be my Valentine?\" for flirting personalities (\"girl\" and \"boy\"), and does not auto-ask it for the \"adviser\" personality, while keeping day-specific replies and gift/idea help replies.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/App.tsx"
+          "frontend/src/components/ChatInterface.tsx"
         ],
         "matchedFiles": [
-          "frontend/src/App.tsx"
-        ]
-      },
-      {
-        "id": "REQ-3",
-        "summary": "Ensure the mini-game cleans up timers/animation loops on unmount and respects reduced-motion preferences by reducing or disabling continuous animation when the user prefers reduced motion.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/components/CatchTheHeartsGame.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/components/CatchTheHeartsGame.tsx"
+          "frontend/src/components/ChatInterface.tsx"
         ]
       }
     ]
   },
   "changedFiles": [
     "build-request.json",
-    "caffeine.lock.json",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/src/App.tsx",
-    "frontend/src/components/CatchTheHeartsGame.tsx",
+    "frontend/src/components/ChatInterface.tsx",
+    "frontend/src/sections/HeroValentinePopup.tsx",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

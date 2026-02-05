@@ -1,12 +1,11 @@
 # Specification
 
 ## Summary
-**Goal:** Add a “Catch the Hearts” Valentine mini-game to the React app where users click floating hearts to increase a score.
+**Goal:** Add an in-app celebration when the homepage Valentine “YES” button is clicked, and refine chatbot auto-question behavior by personality.
 
 **Planned changes:**
-- Create a new reusable React + TypeScript mini-game component with a fixed-height (300px) play area, spawning heart emojis every 500ms at random horizontal positions along the bottom.
-- Animate hearts upward at randomized speeds, remove hearts when they exit the play area, and increment a visible score when a heart is clicked (removing it immediately).
-- Integrate the mini-game into an existing navigable app view (e.g., homepage in `App.tsx`) with English title/instructions/score label and Valentine-themed styling (centered max width ~400px, rounded play area, soft pink background).
-- Ensure all timers/animation loops are cleaned up on unmount and respect reduced-motion preferences by significantly reducing or disabling continuous motion while keeping the click-to-score interaction playable.
+- Replace any placeholder “YES” button behavior in `HeroValentinePopup` with an in-app celebration: show a heart burst overlay animation and display a cute sticker (no browser alerts).
+- Ensure the heart animation/sticker behavior respects reduced-motion preferences (reduced intensity or less motion when enabled).
+- Update chatbot logic so only “girl” and “boy” personalities may auto-ask “Will you be my Valentine?” (at most once per chat session), and prevent this auto-ask for the “adviser” personality while preserving existing day-specific and gift/idea/help replies.
 
-**User-visible outcome:** Users can open the app and play “Catch the Hearts” by clicking floating hearts in a Valentine-themed game area to increase their score.
+**User-visible outcome:** Clicking “YES” in the Valentine prompt triggers a celebratory heart animation and shows a cute sticker in the app, and the chatbot only auto-asks the Valentine question for flirting personalities (once per session) while the adviser personality never auto-asks it.
