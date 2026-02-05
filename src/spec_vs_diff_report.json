@@ -1,0 +1,43 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T14:42:09.602Z",
+  "summary": "Implemented a new BotGalleryDayPicker component and wired it into ChatBotPage so the flow becomes persona selection → day gallery → chat. ChatInterface was updated to accept selectedDay and show an initial day-referencing greeting, but the diff is truncated so day-aware response prioritization and the one-time celebration overlay trigger behavior cannot be fully verified. Also includes broad theme/style changes beyond the requested gallery/chat flow changes.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Prioritize day-specific advice during the conversation when a day is selected (e.g., generic prompts like “gift ideas” should return the selected day’s advice prominently) while preserving existing keyword-based behavior.",
+      "reason": "ChatInterface.tsx shows day labels and a VALENTINE_WEEK_ADVICE map plus an initial day-specific greeting, but the message-handling logic that would detect generic questions and prioritize selectedDay advice is not visible in the truncated diff, so implementation cannot be confirmed.",
+      "evidence": [
+        "frontend/src/components/ChatInterface.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Trigger the love animation celebration overlay exactly once per chat session the first time the bot outputs the one-time “Will you be my Valentine?” question; allow dismissal and prevent retriggering on later mentions; ensure the GIF and English alt text remain.",
+      "reason": "ChatInterface.tsx includes state flags (askedValentine/showCelebration) and imports ChatValentineCelebrationOverlay, but the truncated diff does not show the conditional logic that detects the exact Valentine question text, triggers the overlay once, and enforces non-retrigger behavior and dismissal/escape handling.",
+      "evidence": [
+        "frontend/src/components/ChatInterface.tsx (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Broad global Valentine theme/palette changes (OKLCH tokens, chatbot styling, various animations/utilities) that go beyond adding a day-picker and connecting it to the existing chatbot experience.",
+      "reason": "BuildRequest focuses on adding a day-picker step, day-aware chatbot logic, and ensuring the existing celebration overlay triggers once. The diff shows extensive unrelated global theme/style updates.",
+      "evidence": [
+        "frontend/src/index.css (truncated)",
+        "frontend-file-summaries.txt (mentions extensive style additions and theme changes)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/ChatInterface.tsx",
+    "frontend/src/experience/BotGalleryDayPicker.tsx",
+    "frontend/src/index.css",
+    "frontend/src/pages/ChatBotPage.tsx",
+    "project_state.json"
+  ]
+}

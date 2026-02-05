@@ -1,0 +1,459 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A Valentine’s Day themed Internet Computer (ICP) dapp with a Motoko canister backend and a React + Vite + TypeScript frontend. The app provides (1) a cinematic homepage with a 3D heart hero and an interactive “Will you be my Valentine?” popup (with an evasive NO button), (2) a persona-based Valentine adviser chatbot with day-specific tips and a one-time Valentine question that triggers a celebration overlay, and (3) a ₹50 “premium” personalization unlock tied to Internet Identity that allows per-principal custom names/messages to be stored in the canister. The backend also includes public Love Notes APIs and role-based access control (RBAC) primitives.",
+  "existing_features": [
+    {
+      "id": "IF-1",
+      "title": "Motoko canister: public Love Notes storage and retrieval",
+      "synonyms": [
+        "createLoveNote",
+        "getAllLoveNotes",
+        "getRecentLoveNotes"
+      ],
+      "description": "Stores love notes (id, optional name, message, timestamp) in an in-memory Map and exposes methods to create a note and query all notes or timestamp-sorted recent notes.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-2",
+      "title": "Motoko canister: premium entitlement and per-principal personalization",
+      "synonyms": [
+        "upgradeToPremium",
+        "checkPremiumStatus",
+        "isCallerPremiumUser",
+        "getPersonalizedContent",
+        "setPersonalizedContent"
+      ],
+      "description": "Maintains a per-principal PremiumState (personalizedName, personalizedMessage, isPremium). Authenticated users can check premium and read their content; only premium users can set personalized content; users can mark themselves premium via upgradeToPremium.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-3",
+      "title": "Motoko canister: user profile storage with authorization checks",
+      "synonyms": [
+        "UserProfile",
+        "getCallerUserProfile",
+        "getUserProfile",
+        "saveCallerUserProfile"
+      ],
+      "description": "Implements per-principal user profiles (displayName + embedded premiumState) with self-only access unless admin; writes require #user permission via RBAC.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-4",
+      "title": "Role-based access control (RBAC) with secret-based initialization",
+      "synonyms": [
+        "authorization/access-control.mo",
+        "authorization/MixinAuthorization.mo",
+        "_initializeAccessControlWithSecret",
+        "assignCallerUserRole"
+      ],
+      "description": "RBAC supports roles (#admin/#user/#guest). Initialization registers principals and assigns the first correct-secret caller as admin; includes admin checks and role assignment APIs exposed via a mixin.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-5",
+      "title": "Internet Identity authentication provider and hook",
+      "synonyms": [
+        "InternetIdentityProvider",
+        "useInternetIdentity",
+        "AuthClient"
+      ],
+      "description": "React context/provider that initializes AuthClient, loads stored sessions, supports login/logout, tracks login status/errors, and exposes the active Identity for authenticated calls.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-6",
+      "title": "Identity-aware backend actor creation and lifecycle management",
+      "synonyms": [
+        "createActor",
+        "useActor",
+        "createActorWithConfig"
+      ],
+      "description": "Creates anonymous or identity-bound canister actors, fetches root key in local dev, initializes RBAC for authenticated users, and invalidates/refetches react-query caches when the actor changes.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-7",
+      "title": "Secure secret extraction from URL hash with session persistence",
+      "synonyms": [
+        "getSecretFromHash",
+        "getSecretParameter",
+        "storeSessionParameter",
+        "clearParamFromHash"
+      ],
+      "description": "Utilities to read sensitive parameters from the URL hash, persist them in sessionStorage, and remove them from the URL via history.replaceState to reduce leakage.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-8",
+      "title": "React Query hooks for Love Notes and premium operations",
+      "synonyms": [
+        "useRecentLoveNotes",
+        "useCreateLoveNote",
+        "useGetPersonalizedContent",
+        "useSetPersonalizedContent",
+        "useUpgradeToPremium"
+      ],
+      "description": "Client-side query/mutation hooks for reading/creating love notes, reading/writing personalized premium content, and upgrading to premium; mutations invalidate relevant caches.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-9",
+      "title": "Premium status polling hook",
+      "synonyms": [
+        "usePremiumStatus",
+        "premiumStatus query",
+        "refetchInterval"
+      ],
+      "description": "React Query hook that calls checkPremiumStatus with optional polling, identity-scoped caching, and safe fallback to false on errors.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-10",
+      "title": "Persisted premium personalization client store",
+      "synonyms": [
+        "usePremiumPersonalization",
+        "zustand persist",
+        "valentine-premium"
+      ],
+      "description": "Zustand persisted store holding isPremium, customName, partnerName, and customMessage, with setters, backend load helper, premium status setter, and reset.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-11",
+      "title": "Persisted persona selection store",
+      "synonyms": [
+        "usePersona",
+        "valentine-persona"
+      ],
+      "description": "Zustand persisted store tracking the selected persona (girl/boy) across sessions.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-12",
+      "title": "Persona selection UI (full and compact variants)",
+      "synonyms": [
+        "PersonaSelection",
+        "Valentine Girl",
+        "Valentine Boy"
+      ],
+      "description": "Selectable persona UI using local avatar assets; supports a full-screen card layout and a compact inline layout used on the chatbot page.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-13",
+      "title": "Valentine theme background and ambient heart animations",
+      "synonyms": [
+        "ValentineThemeBackground",
+        "ValentineBackgroundAnimations"
+      ],
+      "description": "Full-screen background combining a static image, deep magenta/purple overlays, vignette, and floating hearts; adjusts heart count/intensity based on reduced-motion preference.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-14",
+      "title": "Site-wide rotating 3D heart overlay widget",
+      "synonyms": [
+        "SiteHeartOverlay",
+        "react-three-fiber Canvas",
+        "RotatingHeart"
+      ],
+      "description": "Bottom-right decorative 3D rotating heart rendered with react-three-fiber; pointer-events disabled and rotation slowed when prefers-reduced-motion is enabled.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-15",
+      "title": "Homepage hero section with 3D heart canvas",
+      "synonyms": [
+        "HeroSection",
+        "OrbitControls autoRotate",
+        "Enter the Experience CTA"
+      ],
+      "description": "Landing hero section with a 3D heart and particles rendered via react-three-fiber/drei plus a CTA button styled with the app’s 3D button class.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-16",
+      "title": "Homepage Valentine popup with evasive NO button and premium-aware UI",
+      "synonyms": [
+        "HeroValentinePopup",
+        "evasive NO button",
+        "premium CTA",
+        "personalization save"
+      ],
+      "description": "Portal-rendered popup that asks “Will you be my Valentine?” with an evasive NO button; after YES it shows a quote/sticker, links to the chatbot, offers premium unlock navigation, polls premium status, and (for premium users) allows saving custom name/message to the backend.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-17",
+      "title": "Chatbot page with themed layout and navigation",
+      "synonyms": [
+        "ChatBotPage",
+        "Back to Homepage",
+        "inline persona selection"
+      ],
+      "description": "Dedicated chatbot page with themed background, back navigation, persona selection, and an embedded chat interface wired to the payment flow.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-18",
+      "title": "Rule-based Valentine adviser chatbot with one-time Valentine question trigger",
+      "synonyms": [
+        "ChatInterface",
+        "VALENTINE_WEEK_ADVICE",
+        "askedValentine"
+      ],
+      "description": "Chat UI with greeting handling, day/topic keyword tips, and a one-time “Will you be my Valentine?” prompt triggered after the first non-greeting/non-day message; includes auto-scroll and Enter-to-send.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-19",
+      "title": "Chatbot UI styling matching dark-card mockup with 3D Send button",
+      "synonyms": [
+        "chatbot-container",
+        "chatbot-message-bot",
+        "chatbot-message-user",
+        "chatbot-send-btn",
+        "btn-3d"
+      ],
+      "description": "Custom CSS provides a centered max-width (~400px) dark-purple chat card with distinct user/bot message bubbles, avatar rendering for bot messages, and a prominent 3D-style Send button.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-20",
+      "title": "Chatbot celebration overlay with firework heart burst and premium upsell CTA",
+      "synonyms": [
+        "ChatValentineCelebrationOverlay",
+        "FireworkHeartBurst",
+        "Escape to close",
+        "click-outside dismiss"
+      ],
+      "description": "Full-screen celebratory overlay triggered when the chatbot asks the Valentine question; includes a heart burst effect on open, floating hearts, a GIF, close button, and a premium upsell CTA that navigates to payment (hidden for premium users).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-21",
+      "title": "Premium customization in chatbot with backend persistence and preview dialog",
+      "synonyms": [
+        "useGetPersonalizedContent",
+        "useSetPersonalizedContent",
+        "custom message preview",
+        "Dialog"
+      ],
+      "description": "When premium, the chatbot shows inputs for “Your Name”, “Partner Name”, and a custom message; combines names as \"YourName ❤️ PartnerName\" and saves via setPersonalizedContent; shows an in-UI preview dialog (no alert-based preview).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-22",
+      "title": "Payment page with UPI QR UI and premium unlock verification UX",
+      "synonyms": [
+        "PaymentPage",
+        "upgradeToPremium",
+        "usePremiumStatus polling",
+        "LoveRevealCelebrationOverlay"
+      ],
+      "description": "Checkout page displays ₹50 pricing and a UPI QR image, requires Internet Identity login, calls upgradeToPremium, then polls premium status with verifying/success/timeout UI and shows a celebration overlay on success.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-23",
+      "title": "Payment verification status panel component",
+      "synonyms": [
+        "PaymentVerificationStatusPanel",
+        "verifying/success/timeout states",
+        "support link"
+      ],
+      "description": "Reusable card UI that displays verifying/success/timeout states and optionally shows a support link when verification times out.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-24",
+      "title": "Love reveal celebration overlay (portal, timed, dismissible)",
+      "synonyms": [
+        "LoveRevealCelebrationOverlay",
+        "Escape dismiss",
+        "backdrop click dismiss",
+        "prefers-reduced-motion"
+      ],
+      "description": "Full-screen overlay rendered via portal that shows a celebratory card + GIF, supports Escape and backdrop click dismissal, and auto-completes after a reduced-motion-aware timer.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-25",
+      "title": "Firework-style heart burst visual effect",
+      "synonyms": [
+        "FireworkHeartBurst",
+        "firework-heart CSS",
+        "particle cleanup"
+      ],
+      "description": "Generates a timed burst of heart particles from the viewport center on trigger changes; reduces particle count under prefers-reduced-motion and cleans up automatically.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-26",
+      "title": "Post-YES cinematic overlay with particles/GIF and premium upsell CTA",
+      "synonyms": [
+        "PostYesMomentOverlay",
+        "FloatingCelebrationParticles",
+        "QuoteGlowParticles"
+      ],
+      "description": "Cinematic post-YES overlay with staged quote reveal, ambient particles, a GIF, and an optional premium unlock CTA for non-premium users; auto-completes after a timer adjusted for reduced motion.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-27",
+      "title": "Reduced-motion preference hook",
+      "synonyms": [
+        "usePrefersReducedMotion",
+        "matchMedia prefers-reduced-motion"
+      ],
+      "description": "Hook that tracks prefers-reduced-motion and updates on system changes; used across overlays/backgrounds to reduce animation intensity and timing.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-28",
+      "title": "Valentine Week day model and persona-tailored content generator",
+      "synonyms": [
+        "valentineWeek",
+        "detectValentineDay",
+        "getDayContent"
+      ],
+      "description": "Defines supported Valentine Week days and date-based detection, plus persona-tailored day content (title/message/recommendations) for the guide UI.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-29",
+      "title": "Valentine guide overlay UI with day selector and recommendations",
+      "synonyms": [
+        "ValentineGuide",
+        "Select day",
+        "ScrollArea recommendations"
+      ],
+      "description": "Overlay guide panel with a day selector, scrollable persona-driven content, and a button to open the Valentine question modal; supports interaction layering when a modal is open.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-30",
+      "title": "Optional multi-step ValentineExperience flow with 3D scene background",
+      "synonyms": [
+        "ValentineExperience",
+        "ValentineSceneCanvas",
+        "ValentineQuestionModal",
+        "PremiumCustomizationForm"
+      ],
+      "description": "Implements an orchestrated experience (persona → guide → question → post-YES → checkout → customization → final) with backend premium sync/polling and 3D scene effects; present in code but not wired into the main App view navigation.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-31",
+      "title": "3D Valentine scene canvas with day-specific and celebration effects",
+      "synonyms": [
+        "ValentineSceneCanvas",
+        "HeartLayers",
+        "DayEffects",
+        "CelebrationEffects"
+      ],
+      "description": "Full-screen react-three-fiber canvas composing layered rotating hearts (with optional name text), day-specific effects (rose petals/heart pulse), and celebration particles.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-bot-gallery-day-picker-step-to-the-chatbot-flow-that-shows-5-selectable-adviser-cards-rose-propose-hug-teddy-valentine-with-avatars-selecting-a-card-must-hide-the-gallery-and-open-the-chat-for-the-chosen-day",
+      "title": "Add a \"bot gallery\" day-picker step to the Chatbot flow that shows 5 selectable adviser cards (Rose, Propose, Hug, Teddy, Valentine) with avatars; selecting a card must hide the gallery and open the chat for the chosen day.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-chatbot-logic-to-be-aware-of-the-selected-day-from-the-bot-gallery-show-an-initial-bot-greeting-that-references-the-selected-day-and-prioritize-day-specific-advice-for-that-selected-day-during-the-conversation",
+      "title": "Update the chatbot logic to be aware of the selected day from the bot gallery: show an initial bot greeting that references the selected day, and prioritize day-specific advice for that selected day during the conversation.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-in-chat-love-animation-celebration-overlay-modal-firework-heart-burst-triggers-exactly-once-per-chat-session-the-first-time-the-bot-asks-the-one-time-will-you-be-my-valentine-question-matching-the-behavior-shown-in-the-provided-html",
+      "title": "Ensure the in-chat \"love animation\" celebration overlay (modal + firework heart burst) triggers exactly once per chat session the first time the bot asks the one-time \"Will you be my Valentine?\" question, matching the behavior shown in the provided HTML.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add a Valentine adviser \"bot gallery\"/card picker (Rose/Propose/Hug/Teddy/Valentine) with avatars that hides the gallery and opens the chat for the selected day/persona.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add an in-chat \"love animation\" overlay (modal + firework heart burst) that triggers the first time the bot asks the one-time \"Will you be my Valentine?\" question.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "architectural_notes": [
+    "Frontend is a Vite + React + TypeScript SPA styled with TailwindCSS plus custom CSS utilities (glassmorphism, cinematic animations, 3D button effects).",
+    "Uses @tanstack/react-query for server state (identity-scoped query keys, cache invalidation on mutations, actor lifecycle integrated via a query).",
+    "Uses Zustand with persistence for client state (persona selection, premium personalization fields/status, selected Valentine day).",
+    "Authentication via Internet Identity (AuthClient + DelegationIdentity), exposed through a React Context provider.",
+    "Backend access uses the DFINITY Agent/Actor pattern; actor is recreated based on Identity and triggers refetch/invalidation of other queries.",
+    "Motoko backend composes functionality via a mixin-based RBAC module (AccessControl + MixinAuthorization).",
+    "Visual effects include react-three-fiber/three.js canvases (hero heart, site overlay heart, optional full-scene Valentine experience) plus portal-based modals/overlays for correct stacking.",
+    "Multiple overlays are timed/dismissible and use prefers-reduced-motion detection to adjust animation intensity and durations.",
+    "App navigation is handled with internal view state (homepage ↔ chatbot ↔ payment), not a URL router.",
+    "Sensitive admin initialization token is read from the URL hash and persisted in sessionStorage, then removed from the URL to reduce leakage."
+  ],
+  "known_issues": [
+    "Payment is not actually verified: the “UPI QR” flow ultimately grants premium by calling upgradeToPremium (no on-chain/off-chain payment proof).",
+    "Canister state appears non-stable (no stable vars / preupgrade/postupgrade persistence for notes, roles, premium state, profiles); upgrades likely wipe state.",
+    "RBAC initialization can trap if CAFFEINE_ADMIN_TOKEN env var is missing (MixinAuthorization._initializeAccessControlWithSecret traps), potentially breaking authenticated usage.",
+    "AccessControl.getUserRole traps for principals not yet registered; the app relies on calling _initializeAccessControlWithSecret before other authenticated calls.",
+    "ValentineExperience’s in-flow CheckoutStep never calls upgradeToPremium itself; it only polls checkPremiumStatus, so that experience flow can deadlock unless premium is set elsewhere.",
+    "Several UI section files/hooks are empty placeholders in this snapshot (e.g., LightboxModal.tsx, useLoveNotes.ts, multiple sections, loveAssistantEngine.ts), suggesting incomplete/removed features.",
+    "Some UI still uses browser alert() (e.g., ValentineQuestionModal save flow) rather than fully in-UI error messaging.",
+    "Personalization stores both names in a single backend field using a separator string (\"YourName ❤️ PartnerName\"), which is brittle and not schema-validated.",
+    "There are two global CSS files (frontend/index.css and frontend/src/index.css); only src/index.css is imported, which can cause confusion about active styles.",
+    "Support link in payment timeout state is a placeholder WhatsApp URL (wa.me/91XXXXXXXXXX)."
+  ],
+  "isFixRequest": false,
+  "gameProjectType": "none",
+  "projectName": "A Love Story — [Your Name] ♥ [Their Name]",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

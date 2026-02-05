@@ -1,0 +1,64 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-bot-gallery-day-picker-step-to-the-chatbot-flow-that-shows-5-selectable-adviser-cards-rose-propose-hug-teddy-valentine-with-avatars-selecting-a-card-must-hide-the-gallery-and-open-the-chat-for-the-chosen-day",
+      "featureTitle": "Add a \"bot gallery\" day-picker step to the Chatbot flow that shows 5 selectable adviser cards (Rose, Propose, Hug, Teddy, Valentine) with avatars; selecting a card must hide the gallery and open the chat for the chosen day.",
+      "files": [
+        "frontend/src/components/ChatInterface.tsx",
+        "frontend/src/experience/BotGalleryDayPicker.tsx",
+        "frontend/src/pages/ChatBotPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-chatbot-logic-to-be-aware-of-the-selected-day-from-the-bot-gallery-show-an-initial-bot-greeting-that-references-the-selected-day-and-prioritize-day-specific-advice-for-that-selected-day-during-the-conversation",
+      "featureTitle": "Update the chatbot logic to be aware of the selected day from the bot gallery: show an initial bot greeting that references the selected day, and prioritize day-specific advice for that selected day during the conversation.",
+      "files": [
+        "frontend/src/components/ChatInterface.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-in-chat-love-animation-celebration-overlay-modal-firework-heart-burst-triggers-exactly-once-per-chat-session-the-first-time-the-bot-asks-the-one-time-will-you-be-my-valentine-question-matching-the-behavior-shown-in-the-provided-html",
+      "featureTitle": "Ensure the in-chat \"love animation\" celebration overlay (modal + firework heart burst) triggers exactly once per chat session the first time the bot asks the one-time \"Will you be my Valentine?\" question, matching the behavior shown in the provided HTML.",
+      "files": [
+        "frontend/src/components/ChatInterface.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

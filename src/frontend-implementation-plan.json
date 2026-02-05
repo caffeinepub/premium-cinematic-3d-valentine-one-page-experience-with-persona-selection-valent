@@ -1,0 +1,69 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Valentine Week day-picker gallery integrated into existing chatbot flow",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Insert a 5-card Valentine Week adviser day-picker between persona selection and the existing chat, and pass the chosen day into the chat UI/state.",
+      "acceptanceCriteria": [
+        "On Chatbot page, after persona selection, the user is shown a grid of 5 day adviser cards (Rose/Propose/Hug/Teddy/Valentine).",
+        "Each card includes an image loaded from the exact URLs provided by the user, and a visible label in English (e.g., “Rose Day”, “Propose Day”).",
+        "Clicking/tapping a card transitions the UI to the chat view and the gallery is no longer visible.",
+        "The selected day is stored in React state and is passed to the chat component so the chat can respond in a day-aware way.",
+        "The day-picker UI is keyboard accessible (cards can be focused and activated via Enter/Space) and includes appropriate alt text for images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/experience/BotGalleryDayPicker.tsx",
+          "operation": "create",
+          "description": "Create a day-picker gallery component rendering 5 accessible, focusable adviser cards (Rose/Propose/Hug/Teddy/Valentine) using the exact external image URLs provided in the BuildRequest and English labels; emit the selected day via callback and ensure Enter/Space activation and appropriate img alt text."
+        },
+        {
+          "path": "frontend/src/pages/ChatBotPage.tsx",
+          "operation": "modify",
+          "description": "Add a new flow step after persona selection to render the BotGalleryDayPicker; store selected day in React state, hide the gallery after selection, and wire the selected day prop into ChatInterface so the chat opens for the chosen day (no new routes)."
+        },
+        {
+          "path": "frontend/src/components/ChatInterface.tsx",
+          "operation": "modify",
+          "description": "Extend ChatInterface props to accept the selected gallery day value and keep it in component state/logic so subsequent chat behavior can be day-aware (prop wiring only for this requirement)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Make chatbot replies day-aware based on the selected gallery day, including an initial greeting referencing the chosen day and defaulting general-idea questions to day-specific advice without breaking existing keyword logic.",
+      "acceptanceCriteria": [
+        "When the chat first opens after choosing a day, the bot displays a greeting message that mentions the chosen day adviser (English text).",
+        "If the user asks generally for ideas (e.g., “gift ideas” or “what should I do?”) and a day is selected, the bot can respond with the selected day’s advice (and/or include it prominently) without requiring the user to type the day name.",
+        "Existing keyword-based advice (rose/propose/hug/teddy/valentine/gift) continues to work, and the selected day does not break other chatbot behaviors.",
+        "The chat UI remains within the existing themed layout and styling conventions (Tailwind + existing chatbot CSS utilities)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ChatInterface.tsx",
+          "operation": "modify",
+          "description": "Add a one-time initial bot greeting when the chat view opens that references the selected day adviser (English), and update reply selection so general prompts (e.g., gift ideas / what should I do / ideas) prioritize the selected day’s advice while preserving the existing keyword-based matching and current themed styling conventions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Ensure the love celebration overlay triggers exactly once per chat session the first time the bot asks the one-time “Will you be my Valentine?” question and remains dismissible without blocking further chat.",
+      "acceptanceCriteria": [
+        "During a chat session, the first time the bot outputs the Valentine question text (in English), the celebration overlay opens and triggers a firework heart burst.",
+        "After the overlay has been triggered once in that chat session, the bot can ask/mention Valentine-related content again without re-triggering the overlay.",
+        "The overlay is dismissible (click outside and/or close button and/or Escape) and does not prevent further chatting after dismissal.",
+        "The overlay continues to display the GIF from https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif with alt text in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ChatInterface.tsx",
+          "operation": "modify",
+          "description": "Harden the one-time Valentine-question gating so the celebration overlay is triggered exactly once per ChatInterface mount/session when the bot emits the one-time question text, and ensure subsequent Valentine-related replies do not re-trigger the overlay."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "kind": "build_request",
+  "title": "Add Valentine Week bot gallery day-picker and connect it to the existing chatbot experience",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Add a \"bot gallery\" day-picker step to the Chatbot flow that shows 5 selectable adviser cards (Rose, Propose, Hug, Teddy, Valentine) with avatars; selecting a card must hide the gallery and open the chat for the chosen day.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "<h1>Choose Your Valentine Chatbot Adviser 💌</h1>\n\n<div id=\"botGallery\">\n  <div class=\"bot-card\" data-day=\"rose\">\n    <img src=\"https://i.ibb.co/2kYhPpN/rose.png\" alt=\"Rose Day Bot\">\n    <h3>🌹 Rose Day</h3>\n  </div>\n  <div class=\"bot-card\" data-day=\"propose\">\n    <img src=\"https://i.ibb.co/CPQsjF3/propose.png\" alt=\"Propose Day Bot\">\n    <h3>💍 Propose Day</h3>\n  </div>\n  <div class=\"bot-card\" data-day=\"hug\">\n    <img src=\"https://i.ibb.co/DtFtNkn/hug.png\" alt=\"Hug Day Bot\">\n    <h3>🤗 Hug Day</h3>\n  </div>\n  <div class=\"bot-card\" data-day=\"teddy\">\n    <img src=\"https://i.ibb.co/zP7Ys71/teddy.png\" alt=\"Teddy Day Bot\">\n    <h3>🧸 Teddy Day</h3>\n  </div>\n  <div class=\"bot-card\" data-day=\"valentine\">\n    <img src=\"https://i.ibb.co/3WBLF0D/valentine.png\" alt=\"Valentine Day Bot\">\n    <h3>💖 Valentine</h3>\n  </div>\n</div>"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On Chatbot page, after persona selection, the user is shown a grid of 5 day adviser cards (Rose/Propose/Hug/Teddy/Valentine).",
+        "Each card includes an image loaded from the exact URLs provided by the user, and a visible label in English (e.g., “Rose Day”, “Propose Day”).",
+        "Clicking/tapping a card transitions the UI to the chat view and the gallery is no longer visible.",
+        "The selected day is stored in React state and is passed to the chat component so the chat can respond in a day-aware way.",
+        "The day-picker UI is keyboard accessible (cards can be focused and activated via Enter/Space) and includes appropriate alt text for images."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Update the chatbot logic to be aware of the selected day from the bot gallery: show an initial bot greeting that references the selected day, and prioritize day-specific advice for that selected day during the conversation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "addBotMessage(`Hi! 😊 I’m your ${selectedDay} adviser 💕 Ask me about gifts, ideas, or messages.`);",
+          "\nconst valentineData = {\n  rose:\"🌹 Rose Day: Give a single rose with a handwritten note.\",\n  propose:\"💍 Propose Day: Speak honestly and calmly.\",\n  hug:\"🤗 Hug Day: Warm hugs show care.\",\n  teddy:\"🧸 Teddy Day: Gift a soft teddy with a sweet message.\",\n  valentine:\"💖 Valentine’s Day: Spend time together. Presence matters more than gifts.\"\n};"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When the chat first opens after choosing a day, the bot displays a greeting message that mentions the chosen day adviser (English text).",
+        "If the user asks generally for ideas (e.g., “gift ideas” or “what should I do?”) and a day is selected, the bot can respond with the selected day’s advice (and/or include it prominently) without requiring the user to type the day name.",
+        "Existing keyword-based advice (rose/propose/hug/teddy/valentine/gift) continues to work, and the selected day does not break other chatbot behaviors.",
+        "The chat UI remains within the existing themed layout and styling conventions (Tailwind + existing chatbot CSS utilities)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Ensure the in-chat \"love animation\" celebration overlay (modal + firework heart burst) triggers exactly once per chat session the first time the bot asks the one-time \"Will you be my Valentine?\" question, matching the behavior shown in the provided HTML.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "if(!askedValentine){\n    askedValentine = true;\n    showLoveAnimation();\n    return \"💌 By the way… can I ask something sweet?\\nWill you be my Valentine?\";\n  }",
+          "<div id=\"loveAnimation\">\n  <div class=\"love-message\">\n    <h2>💘 Yay! 💘</h2>\n    <p>You just made my heart explode 💖<br>Happy Valentine’s Day 🌸</p>\n    <img src=\"https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif\" alt=\"cute love gif\">\n  </div>\n</div>"
+        ]
+      },
+      "acceptanceCriteria": [
+        "During a chat session, the first time the bot outputs the Valentine question text (in English), the celebration overlay opens and triggers a firework heart burst.",
+        "After the overlay has been triggered once in that chat session, the bot can ask/mention Valentine-related content again without re-triggering the overlay.",
+        "The overlay is dismissible (click outside and/or close button and/or Escape) and does not prevent further chatting after dismissal.",
+        "The overlay continues to display the GIF from https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif with alt text in English."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend must not edit files under frontend/src/components/ui or any other paths listed in frontend.immutablePaths.",
+    "Backend must remain single-actor (all Motoko logic in backend/main.mo); no backend changes are required for this request.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Implementing real payment verification for the premium/UPI flow.",
+    "Adding new backend APIs or changing canister state schema.",
+    "Replacing the rule-based chatbot with an AI/LLM integration.",
+    "Changing Internet Identity authentication behavior."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
